@@ -242,7 +242,7 @@ $('wl').onclick=e=>{const i=e.target.dataset.x;if(i){S.w.splice(i,1);S.ws=0;save
 sh();purse();fillw();
 const T=['check','short','lucky','past','purse'],tab=()=>{const h=location.hash.slice(1),a=T.includes(h)?h:'check';for(const t of T){$('p-'+t).hidden=t!==a;$('t-'+t).setAttribute('aria-selected',t===a)}};
 for(const t of T)$('t-'+t).onclick=()=>{location.hash=t;tab()};addEventListener('hashchange',tab);
-for(const[f,n]of[[num,'num'],[list,'list'],[res,'res'],[ans,'ans'],[tab,'tab']])try{f()}catch(e){__oops(n+': '+e.message)};try{const L=S.t.filter(x=>x[1]===D[0].date),f=L.find(x=>check(...x)?.length)||L[0]||S.t[0];say(f?.[0]||'000000',f?.[1]||D[0].date)};if(!S.t.length)$('say').innerHTML='<h3>พร้อมตรวจแล้วแม่</h3>'}catch(e){__oops('say: '+e.message)};
+for(const[f,n]of[[num,'num'],[list,'list'],[res,'res'],[ans,'ans'],[tab,'tab']])try{f()}catch(e){__oops(n+': '+e.message)};try{const L=S.t.filter(x=>x[1]===D[0].date),f=L.find(x=>check(...x)?.length)||L[0]||S.t[0];say(f?.[0]||'000000',f?.[1]||D[0].date);if(!S.t.length)$('say').innerHTML='<h3>พร้อมตรวจแล้วแม่</h3>'}catch(e){__oops('say: '+e.message)};
 const gift=()=>{$('g1').hidden=false;$('g2').hidden=true;$('env').className='';if(!$('gift').open)$('gift').showModal()};
 $('env').onclick=()=>{if($('env').className)return;$('env').className='op';setTimeout(()=>{$('g1').hidden=true;$('g2').hidden=false;$('g2').focus()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1050)};
 $('in').onclick=()=>$('gift').close();$('gift').addEventListener('close',()=>{S.g=1;save();scrollTo(0,0)});$('again').onclick=gift;if(!S.g)gift();
